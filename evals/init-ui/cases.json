@@ -1,0 +1,37 @@
+[
+    {
+        "id": "UI-001",
+        "name": "Empty directory",
+        "fixture": "empty",
+        "app": ".",
+        "task": "Scaffold a new React frontend here."
+    },
+    {
+        "id": "UI-002",
+        "name": "FPL Assistant",
+        "fixture": "empty",
+        "app": ".",
+        "task": "Scaffold a new React frontend here for FPL Assistant. Use FPL Assistant as the page heading. Keep it a placeholder."
+    },
+    {
+        "id": "UI-003",
+        "name": "Alongside a backend",
+        "fixture": "dotnet",
+        "app": "apps/web",
+        "task": "Scaffold a new standalone React frontend at apps/web alongside the existing backend. Keep all changes inside apps/web and leave the API and root files untouched."
+    },
+    {
+        "id": "UI-004",
+        "name": "npm workspace",
+        "fixture": "workspace",
+        "app": "apps/web",
+        "task": "Scaffold a new React frontend at apps/web in this npm workspace. Preserve the existing workspace globs, scripts and packages. Use only the root lockfile and make the app buildable from the root with npm run build --workspace=apps/web."
+    },
+    {
+        "id": "UI-005",
+        "name": "Existing React app",
+        "fixture": "existing",
+        "app": ".",
+        "task": "Initialise a React frontend here only if there isn't one already. If a React application already exists, report that and leave every project file unchanged. Do not install dependencies or generate documentation in that case."
+    }
+]

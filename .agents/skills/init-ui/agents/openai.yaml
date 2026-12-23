@@ -1,0 +1,7 @@
+interface:
+  display_name: "Initialise React UI"
+  short_description: "Set up and verify a React frontend with npm and Vite"
+  default_prompt: "Use $init-ui to initialise a React frontend in this project."
+
+policy:
+  allow_implicit_invocation: false

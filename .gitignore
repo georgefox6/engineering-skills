@@ -1,0 +1,24 @@
+# Dependencies and local caches
+node_modules/
+.npm-cache/
+.npm-cache.local/
+
+# Generated output
+dist/
+coverage/
+playwright-report/
+*.tsbuildinfo
+
+# Local configuration
+.env
+.env.*
+!.env.example
+*.log
+
+# Evaluation evidence and local archives
+evals/**/runs/
+evals/**/test-results/
+
+# Operating system files
+.DS_Store
+Thumbs.db

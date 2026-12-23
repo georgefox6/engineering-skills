@@ -1,0 +1,10 @@
+{
+    "name": "@club/shared",
+    "version": "1.0.0",
+    "type": "module",
+    "exports": "./index.js",
+    "types": "./index.d.ts",
+    "scripts": {
+        "test": "node --test shared.test.js"
+    }
+}

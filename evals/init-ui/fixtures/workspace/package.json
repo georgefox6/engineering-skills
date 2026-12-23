@@ -1,0 +1,12 @@
+{
+    "name": "club",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "check:shared": "npm test -w @club/shared",
+        "test": "npm run check:shared"
+    }
+}
