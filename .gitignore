@@ -4,6 +4,8 @@ node_modules/
 .npm-cache.local/
 
 # Generated output
+evals/**/bin/
+evals/**/obj/
 dist/
 coverage/
 playwright-report/

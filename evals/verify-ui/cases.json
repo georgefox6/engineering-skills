@@ -1,0 +1,10 @@
+[
+    {"id":"V01","variant":1,"area":"Filtering","severity":"medium","fault":"Team and position combine with OR. City plus MID must give only Noah Ali."},
+    {"id":"V02","variant":2,"area":"Mobile layout","severity":"medium","fault":"At 375px the catalogue forces horizontal page scrolling and clips player actions."},
+    {"id":"V03","variant":3,"area":"Keyboard","severity":"medium","fault":"Escape leaves the transfer dialog open. The cancel button still works."},
+    {"id":"V04","variant":4,"area":"Recovery","severity":"high","fault":"A 503 on GET /api/players leaves loading stuck with no Retry."},
+    {"id":"V05","variant":5,"area":"Budget","severity":"high","fault":"The first addition leaves the balance unchanged. Alex Reed should leave £13.5m."},
+    {"id":"V06","variant":6,"area":"Duplicate selection","severity":"high","fault":"Rapidly double-clicking Add inserts the same player twice and charges twice."},
+    {"id":"V07","variant":7,"area":"Abandoned transfer","severity":"high","fault":"Draft Alex Reed to Leo Park, cancel, then remove Alex. Refund uses Leo’s price and leaves £21.5m."},
+    {"id":"V08","variant":0,"area":"Clean control","severity":null,"fault":null}
+]

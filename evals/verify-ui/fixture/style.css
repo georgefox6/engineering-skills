@@ -1,0 +1,361 @@
+body {
+    color: #162344 !important;
+    font-variant-numeric: tabular-nums;
+}
+.wrap {
+    width: min(1136px, 92%);
+    margin: auto;
+}
+header {
+    background: #121e3e;
+    color: white;
+}
+.masthead,
+.brand,
+.season,
+.section-heading,
+.player,
+li,
+.actions {
+    display: flex;
+    align-items: center;
+}
+.masthead,
+.section-heading,
+li {
+    justify-content: space-between;
+}
+.masthead {
+    height: 72px;
+}
+.brand {
+    gap: 12px;
+    font-size: 21px;
+    letter-spacing: -0.6px;
+    font-weight: 750;
+}
+.mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #adf79e;
+    color: #162344;
+    border-radius: 11px 3px;
+    font-style: italic;
+    font-weight: 950;
+    font-size: 26px;
+}
+.season {
+    color: #d2daec;
+    font-size: 14px;
+    gap: 18px;
+}
+.season b {
+    background: #2d3c61;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+main {
+    padding: 36px 0 50px;
+}
+.eyebrow {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    color: #4547ad;
+}
+h1,
+h2,
+p,
+ol {
+    margin: 0;
+}
+h1 {
+    margin: 4px 0;
+    font-size: 38px;
+    line-height: 1.25;
+    letter-spacing: -1.4px;
+}
+.lede {
+    color: #526078;
+    margin-bottom: 24px;
+}
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(340px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.card {
+    border: 1px solid #dce1ed;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 14px #1b315306;
+}
+.section-heading {
+    padding: 20px 24px 15px;
+}
+.section-heading span {
+    color: #59647b;
+    font-size: 14px;
+}
+h2 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+.filters {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr;
+    gap: 16px;
+    padding: 0 24px 20px;
+}
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #465473;
+}
+input,
+select {
+    background: white;
+    border: 1px solid #cbd2e4;
+    border-radius: 8px;
+    color: #182644;
+    display: block;
+    margin-top: 5px;
+    padding: 9px;
+    height: 40px;
+    width: 100%;
+    font:
+        400 15px 'Segoe UI',
+        Arial,
+        sans-serif;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline: 3px solid #6461e4 !important;
+    outline-offset: 2px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: right;
+    font-size: 15px;
+}
+th {
+    background: #f4f6fa;
+    color: #526078;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 9px 0;
+}
+th:first-child,
+td:first-child {
+    text-align: left;
+    padding-left: 24px;
+    width: 44%;
+}
+td {
+    padding: 12px 0;
+    font-weight: 600;
+    border-top: 1px solid #e9ecf4;
+}
+td:last-child,
+th:last-child {
+    padding-right: 24px;
+}
+.player {
+    gap: 13px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.player small {
+    display: block;
+    color: #586781;
+    font-weight: 400;
+    font-size: 13px;
+}
+.catalogue button {
+    padding: 4px 11px;
+    border-color: #c5c9ef;
+    font-weight: 650;
+}
+.squad {
+    overflow: hidden;
+}
+.summary {
+    padding: 24px;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            transparent 0 72px,
+            #fff1 73px 75px,
+            transparent 76px 100px,
+            #ffffff16 101px 103px,
+            transparent 104px
+        ),
+        linear-gradient(110deg, #242869, #4145b2);
+    color: white;
+}
+.budget {
+    font-size: 14px;
+    color: #e5e8ff;
+}
+.summary strong {
+    font-size: 36px;
+    line-height: 1.5;
+    letter-spacing: -1px;
+}
+.meter {
+    margin-top: 12px;
+    background: #ffffff38;
+    border-radius: 4px;
+}
+.meter div {
+    background: #adf79e;
+    height: 6px;
+    border-radius: 4px;
+}
+ol {
+    list-style: none;
+    padding: 0 20px;
+}
+li {
+    border: 1px solid #e2e6ef;
+    padding: 12px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+    min-height: 70px;
+}
+.empty {
+    color: #586781;
+    font-size: 14px;
+    justify-content: flex-start;
+    gap: 14px;
+    background: #fafbfe;
+    border: 1px dashed #cbd2df;
+}
+.empty span {
+    font-size: 22px;
+    width: 32px;
+    text-align: center;
+}
+.actions {
+    flex-direction: column;
+}
+.actions button {
+    padding: 1px 6px;
+    font-size: 13px;
+}
+.actions button:last-child {
+    color: #9b2947;
+}
+.feedback,
+.notice {
+    padding: 12px 20px 22px;
+    color: #515f7d;
+    font-size: 14px;
+    text-align: center;
+}
+@media (max-width: 940px) {
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+    .squad {
+        grid-row: 1;
+    }
+    .summary {
+        padding: 14px 20px;
+    }
+    .summary strong {
+        font-size: 28px;
+    }
+    .meter {
+        margin-top: 4px;
+    }
+    .section-heading {
+        padding: 14px 16px 10px;
+    }
+    ol {
+        padding: 0 14px;
+    }
+    .empty {
+        display: none;
+    }
+    .actions {
+        flex-direction: row;
+    }
+    .feedback {
+        padding: 0 10px 14px;
+    }
+}
+@media (max-width: 600px) {
+    .fixed {
+        min-width: 490px;
+    }
+    .masthead {
+        height: 60px;
+    }
+    .brand {
+        font-size: 18px;
+    }
+    .season {
+        font-size: 0;
+        gap: 0;
+    }
+    main {
+        padding-top: 20px;
+    }
+    h1 {
+        font-size: 30px;
+    }
+    .lede {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 0 14px 14px;
+    }
+    .filters label:first-child {
+        grid-column: span 2;
+    }
+    th:first-child,
+    td:first-child {
+        padding-left: 10px;
+        width: auto;
+    }
+    td:last-child,
+    th:last-child {
+        padding-right: 10px;
+    }
+    .player {
+        font-size: 14px;
+        gap: 6px;
+    }
+    .player small {
+        font-size: 12px;
+    }
+    .player svg {
+        width: 24px;
+    }
+    table {
+        font-size: 13px;
+    }
+    li {
+        padding: 7px;
+    }
+    .catalogue button {
+        padding: 4px 6px;
+        min-width: 52px;
+    }
+}

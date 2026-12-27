@@ -1,0 +1,8 @@
+[
+    {"id":1,"name":"Alex Reed","team":"Rovers","position":"MID","cost":65,"points":118},
+    {"id":2,"name":"Leo Park","team":"City","position":"FWD","cost":80,"points":107},
+    {"id":3,"name":"Owen Lane","team":"Rovers","position":"DEF","cost":45,"points":98},
+    {"id":4,"name":"Noah Ali","team":"City","position":"MID","cost":75,"points":93},
+    {"id":5,"name":"Max Silva","team":"Rovers","position":"FWD","cost":90,"points":87},
+    {"id":6,"name":"Eli Ross","team":"City","position":"DEF","cost":50,"points":79}
+]

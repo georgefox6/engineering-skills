@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Practice league · FPL Assistant</title>
+    <link rel="icon" href="data:," />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #f3f6fa;
+            color: #142441;
+            font:
+                17px/1.45 'Segoe UI',
+                sans-serif;
+        }
+        header {
+            background: #122142;
+            color: white;
+        }
+        .wrap {
+            max-width: 850px;
+            margin: auto;
+            width: 92%;
+        }
+        nav,
+        .row,
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        nav {
+            height: 76px;
+        }
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+        }
+        .brand i {
+            background: #b7f799;
+            color: #122142;
+            padding: 0 10px;
+            margin-right: 10px;
+            border-radius: 8px 2px;
+        }
+        main {
+            padding: 48px 0 140px;
+        }
+        h1 {
+            margin: 4px 0;
+            font-size: clamp(32px, 5vw, 44px);
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+        }
+        p {
+            margin: 8px 0 26px;
+            color: #475979;
+        }
+        small {
+            color: #4146a3;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+        section {
+            background: white;
+            border: 1px solid #dfe5ef;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #12214208;
+            overflow: hidden;
+        }
+        .bar,
+        .row {
+            padding: 16px 24px;
+            min-height: 72px;
+            flex-wrap: wrap;
+        }
+        .bar {
+            background: #f9faff;
+        }
+        .row {
+            border-top: 1px solid #e7eaf1;
+        }
+        .row span {
+            flex: 1;
+        }
+        .row b,
+        .bar b {
+            font-variant-numeric: tabular-nums;
+        }
+        button,
+        select {
+            font:
+                600 16px 'Segoe UI',
+                sans-serif;
+            border-radius: 9px;
+            padding: 10px 16px;
+            border: 1px solid #b9bee3;
+            background: white;
+            color: #3839a4;
+            cursor: pointer;
+        }
+        .primary {
+            background: #3638aa;
+            color: white;
+            border-color: transparent;
+        }
+        button:hover:enabled {
+            box-shadow: 0 0 0 3px #9892ff44;
+        }
+        button:disabled {
+            cursor: default;
+            color: #667490;
+            background: #edeff6;
+            border-color: #dfe4ee;
+        }
+        select {
+            color: #142441;
+            margin-left: 8px;
+        }
+        .status {
+            color: #314573;
+            font-weight: 600;
+        }
+        [role='alert'] {
+            color: #8e330e;
+        }
+        .metric {
+            font-size: 24px;
+            color: #3031a6;
+        }
+        @media (max-width: 540px) {
+            main {
+                padding-top: 26px;
+            }
+            .bar,
+            .row {
+                padding: 14px;
+                gap: 8px;
+            }
+            button,
+            select {
+                font-size: 15px;
+                padding: 9px;
+            }
+            .brand {
+                font-size: 18px;
+            }
+            nav {
+                font-size: 14px;
+            }
+            .row span {
+                min-width: 110px;
+            }
+            select {
+                margin: 4px;
+            }
+        }
+    </style>
+    <header>
+        <nav class="wrap">
+            <div class="brand"><i>F</i>FPL Assistant</div>
+            Practice league
+        </nav>
+    </header>
+    <main class="wrap">
+        <small>GAMEWEEK 12</small>
+        <h1></h1>
+        <p></p>
+        <section aria-label="Practice dashboard"></section>
+    </main>
+    <script type="module" src="/app.js"></script>
+</html>

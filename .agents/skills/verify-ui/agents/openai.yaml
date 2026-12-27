@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify UI"
+  short_description: "Verify browser journeys and capture reviewable evidence"
+  default_prompt: "Use $verify-ui to verify the changed feature and show me the evidence."
