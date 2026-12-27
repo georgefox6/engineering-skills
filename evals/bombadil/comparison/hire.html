@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Outpost • Equipment hire</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #f3f2ed;
+    color: #152f2c;
+    font:
+        16px/1.5 'Segoe UI',
+        sans-serif;
+}
+header {
+    background: #143d36;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+header div,
+main {
+    width: min(1000px, 92%);
+    margin: auto;
+}
+header div {
+    padding: 18px 0;
+}
+header span {
+    color: #dbfc82;
+    margin-right: 8px;
+}
+h1 {
+    letter-spacing: -1.5px;
+    font-size: 38px;
+    margin: 32px 0 2px;
+}
+h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+p {
+    margin: 0 0 20px;
+    color: #51645f;
+}
+.cols {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+}
+section {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+}
+.row,
+.product,
+.stepper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+.row {
+    padding: 9px 0;
+}
+.product {
+    padding: 18px 0;
+    border-top: 1px solid #e6ebe9;
+}
+small {
+    display: block;
+    color: #51645f;
+    font-size: 14px;
+}
+button {
+    background: #e4efeb;
+    border: none;
+    color: #143d36;
+    min-height: 38px;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font:
+        600 15px 'Segoe UI',
+        sans-serif;
+    cursor: pointer;
+}
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+button:enabled:hover {
+    background: #c6e0d7;
+}
+button:focus-visible {
+    outline: 3px solid #ec8039;
+}
+button[aria-pressed='true'] {
+    background: #143d36;
+    color: white;
+}
+output {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+}
+.total {
+    border-top: 2px solid #143d36;
+    font-size: 23px;
+    margin: 12px 0 20px;
+}
+.line {
+    min-width: 65px;
+    text-align: right;
+}
+@media (max-width: 840px) {
+    .cols {
+        grid-template-columns: 1fr;
+    }
+    .product {
+        flex-wrap: wrap;
+    }
+}
+</style>
+<header><div><span>▲</span> Outpost</div></header>
+<main><h1>Equipment hire</h1><p>Choose your gear and hire for up to five days. All prices include VAT.</p>
+<div class="cols">
+<section><h2>Choose equipment</h2><div class="row">Hire length<div class="stepper">
+<button id="less" aria-label="One fewer day">−</button><output id="days"></output><button id="more" aria-label="One more day">+</button>
+</div></div><div id="catalogue"></div>
+<small>Line totals include the entire hire period.</small></section>
+<section><h2>Basket</h2>
+<div class="row">Items<output id="count"></output></div>
+<div class="row">Equipment<output id="subtotal"></output></div>
+<div class="row"><button id="delivery" aria-pressed="false">Delivery · £6 once</button><output id="fee"></output></div>
+<div class="row total">Total<output id="total"></output></div>
+<div class="row"><button id="clear">Clear basket</button><button id="undo">Undo last change</button></div>
+</section></div></main>
+<script>
+const build = BUILD_ID
+const items =
+    build === 'repriced'
+        ? [
+              ['Stove', 7, 4],
+              ['Tent', 15, 2],
+              ['Mat', 4, 3],
+          ]
+        : [
+              ['Tent', 12, 2],
+              ['Mat', 3, 3],
+              ['Stove', 5, 4],
+          ]
+const initial = () => ({ qty: [0, 0, 0], days: 1, delivery: false })
+let cart = initial(),
+    previous = null
+const byId = (id) => document.getElementById(ID_PREFIX + id)
+const money = (n) => '£' + n.toFixed(2)
+const size = () => cart.qty.reduce((a, b) => a + b, 0)
+const edit = (change) => {
+    previous = structuredClone(cart)
+    change()
+    if (!size()) cart.delivery = false
+    render()
+}
+function render() {
+    const { qty, days, delivery } = cart
+    const count = size()
+    const lines = qty.map((n, i) => n * days * items[i][1])
+    const subtotal =
+        lines.reduce((a, b) => a + b, 0) -
+        (build === 'subtotal' && days > 1 && qty[1] >= 2 ? items[1][1] : 0)
+    const fee = delivery ? 6 * (build === 'dispatch' ? days : 1) : 0
+    byId('days').textContent = days + (days === 1 ? ' day' : ' days')
+    byId('less').disabled = days === 1
+    byId('more').disabled = days === 5
+    items.forEach(([name, price, limit], i) => {
+        byId('qty' + i).textContent = qty[i]
+        byId('line' + i).textContent = money(lines[i])
+        byId('add' + i).disabled = qty[i] >= limit + (build === 'stock' && name === 'Tent' ? 1 : 0)
+        byId('remove' + i).disabled = qty[i] === 0
+    })
+    byId('count').textContent =
+        build === 'count' && qty.filter(Boolean).length > 1 ? qty.filter(Boolean).length : count
+    byId('subtotal').textContent = money(subtotal)
+    byId('delivery').disabled = !count
+    byId('delivery').setAttribute('aria-pressed', String(delivery))
+    byId('fee').textContent = money(fee)
+    byId('total').textContent = money(subtotal + fee)
+    byId('clear').disabled = !count
+    byId('undo').disabled = !previous
+}
+items.forEach(([name, price, limit], i) => {
+    const row = document.createElement('div')
+    row.className = 'product'
+    row.innerHTML =
+        `<div><strong>${name}</strong><small>£${price} per day · max ${limit}</small></div>` +
+        `<div class="stepper"><button id="remove${i}" aria-label="Remove ${name}">−</button>` +
+        `<output class="qty" id="qty${i}"></output><button id="add${i}" aria-label="Add ${name}">+</button></div>` +
+        `<output class="line" id="line${i}"></output>`
+    byId('catalogue').append(row)
+    byId('add' + i).onclick = () => edit(() => cart.qty[i]++)
+    byId('remove' + i).onclick = () => edit(() => cart.qty[i]--)
+})
+byId('less').onclick = () => edit(() => cart.days--)
+byId('more').onclick = () => edit(() => cart.days++)
+byId('delivery').onclick = () => edit(() => (cart.delivery = !cart.delivery))
+byId('clear').onclick = () =>
+    edit(() => {
+        cart = { ...initial(), days: build === 'clear' ? cart.days : 1 }
+    })
+byId('undo').onclick = () => {
+    const empty = !size()
+    cart = previous
+    if (build === 'undo' && empty) cart.delivery = false
+    previous = null
+    render()
+}
+render()
+</script></html>

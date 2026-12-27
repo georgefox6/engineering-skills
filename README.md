@@ -2,6 +2,8 @@
 
 Reusable Codex skills, the standards they apply and the evaluations behind them.
 
+For stateful UI testing, see [when and how to use the three official Bombadil skills](docs/bombadil.md).
+
 | Skill | Use it for | Recommended model |
 | --- | --- | --- |
 | [`$init-ui`](.agents/skills/init-ui/SKILL.md) | Scaffold a new React, TypeScript and Vite app with npm and local engineering guidance | **GPT-6 Luna · Low** |

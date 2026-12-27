@@ -1,0 +1,20 @@
+{
+    "name": "bombadil-experiments",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "bombadil": "node lab.mjs",
+        "check": "tsc && node comparison/check.mjs && node --test checks.test.mjs",
+        "check:fpl": "node --test fpl/checks.test.mjs",
+        "example": "node comparison/example.mjs",
+        "experiment": "node fpl/run.mjs",
+        "replay": "node fpl/replay.mjs replay",
+        "shrink": "node fpl/replay.mjs shrink",
+        "summarise": "node fpl/summarise.mjs"
+    },
+    "devDependencies": {
+        "@antithesishq/bombadil": "0.9.0",
+        "playwright": "1.67.0-alpha-2026-12-17",
+        "typescript": "5.9.3"
+    }
+}

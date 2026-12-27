@@ -1,0 +1,2 @@
+# Keep traces local even if a command writes outside runs/.
+*.bin

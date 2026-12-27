@@ -237,6 +237,16 @@ Use Vitest and React Testing Library. Find controls by role and accessible name.
 
 Run axe against meaningful rendered states, such as an open transfer dialog or a form after validation fails. Check keyboard navigation and focus separately. Include browser scans with [Playwright and axe](https://playwright.dev/docs/accessibility-testing) because [axe-core has limited support for JSDOM](https://github.com/dequelabs/axe-core#supported-browsers), including no colour contrast check.
 
+### Property-based testing
+
+Use property-based tests when a business rule must hold across many inputs or sequences of actions. Test pure calculations beside the implementation. Consider Bombadil for stateful browser interactions. For example, after any valid sequence of draft transfers, undoing the last transfer should restore both the previous squad and the remaining budget. Capture both values before the transfer so the expectation is independent of the application's calculation.
+
+Keep exploratory specifications and traces local. Use disposable data, isolate external side effects and set a time limit. Replay a failure from a known state and shorten the sequence while checking that it still shows the same defect. Add a deterministic regression test for a confirmed bug at the simplest reliable level, using Vitest or Playwright.
+
+Keep a browser property in `tests/bombadil/<feature>/` when it protects a stable, important rule across multiple paths. Before keeping it, demonstrate that it catches a known violation and passes on a healthy build. Give each rule a clear name. Isolate UI lookups in small helpers, prefer accessible names or stable test IDs, and report unreadable state separately from a broken business rule.
+
+Document the safe environment, command and time budget in the project's `AGENTS.md` or README. Run browser exploration on demand or on a schedule. A run without a failure does not establish that a particular journey ran. Leave Bombadil out of the initial scaffold and the default `npm run check`.
+
 ## Automated checks
 
 The scaffold provides `npm run check` for formatting, lint, tests with coverage, type checking and a production build. [Vitest coverage](https://vitest.dev/config/coverage) includes untested production files and excludes tests, declarations and test support. Minimum coverage is 80% for lines, functions and statements and 75% for branches.

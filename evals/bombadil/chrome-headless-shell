@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+# Bombadil owns temporary directories under the Windows-mounted TMPDIR.
+args=()
+for arg in "$@"; do
+    case "$arg" in
+        --user-data-dir=*|--crash-dumps-dir=*) arg="${arg%%=*}=$(wslpath -w "${arg#*=}")" ;;
+    esac
+    args+=("$arg")
+done
+exec "${BROWSER_EXE:?Expected path to Playwright headless shell}" "${args[@]}"

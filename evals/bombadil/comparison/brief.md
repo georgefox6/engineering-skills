@@ -1,0 +1,11 @@
+Test Outpost, a local equipment hire basket, with Bombadil. Create one maintainable TypeScript specification named spec.ts, run it, and investigate any real defects you find. We want to reuse this on future builds with different displayed prices and row order. Work from the public requirements and visible UI only. Don't assume a defect or fix the app.
+
+A fresh page starts at one day with no items and delivery off. Hire duration is 1–5 days. Each quantity ranges from zero to its displayed maximum. A line costs the daily rate times quantity times days. Equipment is the sum of the lines. Items counts all individual units. Delivery is optional, £6 once for the whole order when selected. With no items it switches off. Total is equipment plus delivery. Clear basket resets everything to the fresh state. Undo last change restores the exact state before the last successful edit, including Clear, and cannot undo twice. Disabled controls should have no effect.
+
+This disposable Windows project has the real @antithesishq/bombadil 0.9.0 types and a lab adapter. Read page.html for the rendered DOM (scripts removed) and page.png for the starting screen. Use only these local commands for browser execution, since the agent sandbox cannot start WSL. The harness runs your submitted file against a fresh browser on the same build. Use up to four commands total from the following list.
+- node lab.mjs test     (explore for up to 12 seconds, stop at first violation)
+- node lab.mjs replay   (replay the latest test trace)
+- node lab.mjs shrink   (try to shorten a failing test for 15 seconds)
+The adapter returns the CLI log and saves it locally. Allow time for it to finish. Use node lab.mjs check for TypeScript validation as often as needed. Follow these commands even if documentation uses a different launcher. Do not install anything, use the network, call WSL, inspect the adapter, or look for the application source. No external imports except @antithesishq/bombadil and its subpaths. No Node APIs in spec.ts. Do not delegate, commit or change the tooling.
+
+Write a concise report.md with the actual evidence, any reproduction steps, expected and observed outcomes, and coverage gaps. Finish with spec.ts and report.md. Keep the same spec for future builds. Do not make assertions about the starting prices or assume a fixed row order.
